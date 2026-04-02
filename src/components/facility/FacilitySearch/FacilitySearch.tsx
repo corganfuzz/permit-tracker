@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { SearchBox, Spinner } from "@fluentui/react-components";
-import { DismissRegular } from "@fluentui/react-icons";
+import { SearchBox, Spinner, InteractionTag, InteractionTagPrimary, InteractionTagSecondary } from "@fluentui/react-components";
+import { Building20Regular } from "@fluentui/react-icons";
 import type { Facility } from "../../../types/permit";
 import { MOCK_FACILITIES } from "../../../mockData";
 import { useStyles } from "./FacilitySearch.styles";
@@ -92,23 +92,30 @@ export function FacilitySearch({ selected, onChange }: FacilitySearchProps) {
                 </div>
             )}
 
-            {/* Chips */}
+            {/* Selected Tags */}
             {selected.length > 0 && (
                 <div className={classes.chipsContainer}>
                     {selected.map(f => (
-                        <div
+                        <InteractionTag
                             key={f.id}
-                            className={classes.chip}
+                            appearance="brand"
+                            shape="rounded"
+                            size="medium"
                         >
-                            <span className={classes.chipName}>{f.name}</span>
-                            <span className={classes.chipMeta}>· {f.city}, {f.state} · {f.businessUnit}</span>
-                            <button
-                                onClick={() => remove(f.id)}
-                                className={classes.chipRemoveBtn}
+                            <InteractionTagPrimary
+                                icon={<Building20Regular />}
+                                hasSecondaryAction
                             >
-                                <DismissRegular fontSize={12} />
-                            </button>
-                        </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', lineHeight: '1.2', padding: '4px 0' }}>
+                                    <span style={{ fontWeight: 'bold', fontSize: '11px' }}>{f.name}</span>
+                                    <span style={{ fontSize: '10px', opacity: 0.8 }}>{f.city}, {f.state}</span>
+                                </div>
+                            </InteractionTagPrimary>
+                            <InteractionTagSecondary
+                                aria-label="remove"
+                                onClick={() => remove(f.id)}
+                            />
+                        </InteractionTag>
                     ))}
                 </div>
             )}

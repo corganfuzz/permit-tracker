@@ -15,14 +15,6 @@ export const useStyles = makeStyles({
         ...typographyStyles.caption1,
         color: appColors.textMuted,
     },
-    chipName: {
-        ...typographyStyles.caption1Strong,
-        color: "#8b1a14",
-    },
-    chipMeta: {
-        ...typographyStyles.caption1,
-        color: "#b84b43",
-    },
     wrapper: {
         position: "relative",
         width: "100%",
@@ -60,24 +52,5 @@ export const useStyles = makeStyles({
         flexWrap: "wrap",
         gap: "6px",
         marginTop: "10px",
-    },
-    chip: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "6px",
-        backgroundColor: "#fde8e7",
-        border: "1px solid #f5c0bb",
-        borderRadius: "16px",
-        padding: "4px 10px",
-        fontSize: "12px",
-    },
-    chipRemoveBtn: {
-        backgroundColor: "none",
-        background: "none",
-        border: "none",
-        cursor: "pointer",
-        color: "#8b1a14",
-        display: "flex",
-        padding: 0,
     },
 });

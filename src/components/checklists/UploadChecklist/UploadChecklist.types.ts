@@ -5,4 +5,14 @@ export interface UploadChecklistItem {
 
 export interface UploadChecklistProps {
     items: UploadChecklistItem[];
+    categoryOptions: string[];
+}
+
+export interface UploadedFile {
+    id: string;
+    name: string;
+    size: string;
+    category: string;
+    progress: number;
+    done: boolean;
 }

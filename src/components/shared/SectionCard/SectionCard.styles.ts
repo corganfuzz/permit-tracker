@@ -7,7 +7,6 @@ export const useStyles = makeStyles({
         borderRadius: "8px",
         boxShadow: "0 1px 3px rgba(0,0,0,0.05), 0 0 1px rgba(0,0,0,0.1)",
         marginBottom: "24px",
-        overflow: "hidden",
         border: `1px solid ${appColors.grayBorder}`,
     },
     sectionHeader: {
@@ -42,16 +41,17 @@ export const useStyles = makeStyles({
     sectionContent: {
         padding: "0 24px 24px 24px",
         transition: "max-height .3s ease, opacity .3s",
-        overflow: "hidden",
     },
     contentVisible: {
         maxHeight: "2000px",
         opacity: 1,
         paddingTop: "4px",
+        overflow: "visible",
     },
     contentHidden: {
         maxHeight: 0,
         opacity: 0,
         paddingBottom: 0,
+        overflow: "hidden",
     },
 });

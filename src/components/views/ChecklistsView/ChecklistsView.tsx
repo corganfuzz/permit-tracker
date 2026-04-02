@@ -33,7 +33,14 @@ export function ChecklistsView() {
                 accentColor={appColors.brand}
                 meta={<span className={classes.caption}>Electronic copy required</span>}
             >
-                <UploadChecklist items={MOCK_CHECKLIST_PERMITS} />
+                <UploadChecklist 
+                    items={MOCK_CHECKLIST_PERMITS} 
+                    categoryOptions={[
+                        "Air permit", 
+                        "Storm water permit", 
+                        "Waste water discharge permit"
+                    ]}
+                />
             </SectionCard>
 
             <SectionCard
@@ -42,7 +49,14 @@ export function ChecklistsView() {
                 accentColor={appColors.teal}
                 meta={<span className={classes.caption}>Electronic copy required</span>}
             >
-                <UploadChecklist items={MOCK_CHECKLIST_PLANS} />
+                <UploadChecklist 
+                    items={MOCK_CHECKLIST_PLANS} 
+                    categoryOptions={[
+                        "SPCC Plan", 
+                        "SWPPP Plan", 
+                        "Annual emissions inventory"
+                    ]}
+                />
             </SectionCard>
 
             <SectionCard

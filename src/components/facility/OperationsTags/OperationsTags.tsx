@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Textarea, Field } from "@fluentui/react-components";
+import { Textarea, Field, InteractionTag, InteractionTagPrimary, InteractionTagSecondary } from "@fluentui/react-components";
+import { Toolbox20Regular } from "@fluentui/react-icons";
 import { MOCK_OPERATIONS } from "../../../mockData";
 import { useStyles } from "./OperationsTags.styles";
 
@@ -14,21 +15,39 @@ export function OperationsTags() {
         );
     }
 
+    function removeOp(key: string) {
+        setSelected(prev => prev.filter(k => k !== key));
+    }
+
     return (
         <div>
             {/* Tag pool */}
-            <div className={classes.tagPool}>
+            <div className={classes.tagPool} role="list">
                 {MOCK_OPERATIONS.map(op => {
-                    const on = selected.includes(op.key);
+                    const isSelected = selected.includes(op.key);
                     return (
-                        <button
+                        <InteractionTag
                             key={op.key}
+                            selected={isSelected}
                             onClick={() => toggleOp(op.key)}
-                            className={`${classes.tagButton} ${on ? classes.tagButtonOn : classes.tagButtonOff}`}
+                            appearance={isSelected ? "brand" : "outline"}
+                            shape="rounded"
+                            size="medium"
                         >
-                            <span className={classes.tagIcon}>{on ? "✕" : "+"}</span>
-                            {op.label}
-                        </button>
+                            <InteractionTagPrimary
+                                icon={<Toolbox20Regular />}
+                                hasSecondaryAction
+                            >
+                                {op.label}
+                            </InteractionTagPrimary>
+                            <InteractionTagSecondary
+                                aria-label="remove"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    removeOp(op.key);
+                                }}
+                            />
+                        </InteractionTag>
                     );
                 })}
             </div>

@@ -1,85 +1,188 @@
-import { makeStyles, typographyStyles } from "@fluentui/react-components";
+import { makeStyles, typographyStyles, tokens } from "@fluentui/react-components";
 import { appColors } from "../../../theme/theme";
 
 export const useStyles = makeStyles({
-    body: typographyStyles.body1,
-    bodyStrong: typographyStyles.body1Strong,
     container: {
         display: "flex",
         flexDirection: "column",
-        gap: "3px",
+        gap: "12px",
     },
-    instruction: {
-        ...typographyStyles.body1,
-        color: appColors.textSubtle,
-        marginBottom: "8px",
-        display: "block",
-    },
-    itemWrapper: {
+    body1: typographyStyles.body1,
+    caption: typographyStyles.caption1,
+    dropZoneArea: {
+        borderTopWidth: "2px",
+        borderRightWidth: "2px",
+        borderBottomWidth: "2px",
+        borderLeftWidth: "2px",
+        borderTopStyle: "dashed",
+        borderRightStyle: "dashed",
+        borderBottomStyle: "dashed",
+        borderLeftStyle: "dashed",
+        borderTopColor: appColors.grayMed,
+        borderRightColor: appColors.grayMed,
+        borderBottomColor: appColors.grayMed,
+        borderLeftColor: appColors.grayMed,
         borderRadius: "4px",
-        overflow: "hidden",
-        transition: "border-color .15s, background .15s",
+        padding: "24px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "8px",
+        cursor: "pointer",
+        textAlign: "center",
+        backgroundColor: appColors.grayLight,
+        transition: "all .2s",
+        ":hover": {
+            borderTopColor: appColors.brand,
+            borderRightColor: appColors.brand,
+            borderBottomColor: appColors.brand,
+            borderLeftColor: appColors.brand,
+            backgroundColor: "#fff5f4",
+        },
     },
-    itemWrapperOff: {
-        border: `1px solid ${appColors.grayBorder}`,
-        backgroundColor: "#fff",
-    },
-    itemWrapperOn: {
-        border: `1px solid #f5c0bb`,
+    dropZoneAreaDragging: {
+        borderTopColor: appColors.brand,
+        borderRightColor: appColors.brand,
+        borderBottomColor: appColors.brand,
+        borderLeftColor: appColors.brand,
         backgroundColor: "#fff5f4",
     },
-    rowTrigger: {
+    iconCircle: {
+        width: "36px",
+        height: "36px",
+        borderRadius: "50%",
+        backgroundColor: "#fde8e7",
         display: "flex",
         alignItems: "center",
-        gap: "10px",
-        padding: "10px 12px",
-        cursor: "pointer",
+        justifyContent: "center",
+    },
+    uploadIcon: {
+        color: appColors.brand,
+    },
+    clickToUploadText: {
+        ...typographyStyles.body1Strong,
+        color: appColors.brand,
+    },
+    filesContainer: {
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        marginTop: "8px",
+    },
+    fileRowWrapper: {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "12px",
+        padding: "4px 8px",
+        borderRadius: "6px",
         ":hover": {
             backgroundColor: appColors.grayLight,
         },
     },
-    rowTriggerOnHover: {
-        backgroundColor: "transparent",
-        ":hover": {
-            backgroundColor: "transparent",
-        },
-    },
-    chevron: {
-        fontSize: "10px",
-        transition: "transform .2s",
-        display: "inline-block",
-        flexShrink: 0,
-    },
-    chevronOff: {
-        color: appColors.textSubtle,
-        transform: "rotate(-90deg)",
-    },
-    chevronOn: {
-        color: appColors.brand,
-        transform: "rotate(0deg)",
-    },
-    labelOff: {
+    tagWrapper: {
         flexGrow: 1,
-        color: appColors.text,
+        minWidth: 0,
+        height: "auto",
+        padding: "8px 12px",
     },
-    labelOn: {
-        flexGrow: 1,
-        color: "#8b1a14",
-    },
-    attachText: {
-        color: appColors.brand,
-    },
-    dropZoneContainer: {
+    tagContent: {
+        display: "flex",
+        flexDirection: "column",
+        gap: "4px",
+        width: "100%",
         overflow: "hidden",
-        transition: "max-height .3s ease",
     },
-    dropZoneContainerOff: {
-        maxHeight: 0,
+    fileName: {
+        ...typographyStyles.body1Strong,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        fontSize: "14px", // Increased for better readability
     },
-    dropZoneContainerOn: {
-        maxHeight: "400px",
+    progressTrack: {
+        height: "3px",
+        backgroundColor: "rgba(255,255,255,0.3)",
+        borderRadius: "2px",
+        overflow: "hidden",
     },
-    dropZonePadding: {
-        padding: "0 12px 14px 32px",
+    progressBar: {
+        height: "100%",
+        backgroundColor: "#fff",
+        transition: "width .3s ease",
+    },
+    categoryWrap: {
+        flexShrink: 0,
+        width: "180px",
+    },
+    categorySelect: {
+        width: "100%",
+    },
+    requirementsNav: {
+        marginBottom: "4px",
+        padding: "4px 0",
+    },
+    requirementsHeader: {
+        ...typographyStyles.caption1Strong,
+        color: appColors.textMuted,
+        textTransform: "uppercase",
+        letterSpacing: "0.06em",
+        display: "block",
+        marginBottom: "12px",
+        fontSize: "11px",
+    },
+    overflowContainer: {
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+        overflow: "hidden",
+    },
+    requirementItem: {
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+        padding: "6px 14px",
+        borderRadius: "20px",
+        whiteSpace: "nowrap",
+        transition: "all .2s ease",
+        borderTopWidth: "1px",
+        borderRightWidth: "1px",
+        borderBottomWidth: "1px",
+        borderLeftWidth: "1px",
+        borderTopStyle: "solid",
+        borderRightStyle: "solid",
+        borderBottomStyle: "solid",
+        borderLeftStyle: "solid",
+    },
+    requirementItemPending: {
+        backgroundColor: tokens.colorBrandBackground2,
+        borderTopColor: tokens.colorBrandStroke2,
+        borderRightColor: tokens.colorBrandStroke2,
+        borderBottomColor: tokens.colorBrandStroke2,
+        borderLeftColor: tokens.colorBrandStroke2,
+    },
+    requirementItemDone: {
+        backgroundColor: "#fafffe",
+        borderTopColor: appColors.success,
+        borderRightColor: appColors.success,
+        borderBottomColor: appColors.success,
+        borderLeftColor: appColors.success,
+    },
+    requirementLabel: {
+        ...typographyStyles.body1,
+        fontSize: "13px",
+        fontWeight: tokens.fontWeightSemibold,
+    },
+    requirementLabelPending: {
+        color: tokens.colorBrandForeground2, // Fixed: Using standard v9 brand foreground token
+    },
+    requirementLabelDone: {
+        color: appColors.success,
+    },
+    requirementSuccess: {
+        color: appColors.success,
+    },
+    requirementPending: {
+        color: tokens.colorBrandForeground2,
     },
 });

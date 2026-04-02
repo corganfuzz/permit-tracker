@@ -24,33 +24,6 @@ export const useStyles = makeStyles({
         flexWrap: "wrap",
         gap: "8px",
     },
-    tagButton: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "6px",
-        padding: "6px 12px",
-        borderRadius: "16px",
-        fontSize: tokens.fontSizeBase300,
-        cursor: "pointer",
-        fontFamily: tokens.fontFamilyBase,
-        transition: "all .15s",
-    },
-    tagButtonOn: {
-        border: `1px solid ${appColors.brand}`,
-        backgroundColor: appColors.brand,
-        color: "#fff",
-        fontWeight: tokens.fontWeightSemibold,
-    },
-    tagButtonOff: {
-        border: `1px solid ${appColors.grayMed}`,
-        backgroundColor: "#fff",
-        color: appColors.textMuted,
-        fontWeight: tokens.fontWeightRegular,
-    },
-    tagIcon: {
-        fontSize: "14px",
-        lineHeight: 1,
-    },
     notesContainer: {
         marginTop: "16px",
     },

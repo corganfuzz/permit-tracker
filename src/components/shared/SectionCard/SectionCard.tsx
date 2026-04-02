@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useStyles } from "./SectionCard.styles";
 import { type SectionCardProps } from "./SectionCard.types";
 
 export function SectionCard({ title, children, initiallyExpanded = true, collapsible = true, accentColor, meta }: SectionCardProps) {
     const classes = useStyles();
     const [expanded, setExpanded] = useState(initiallyExpanded);
+    
+    // Auto-expand if the prop changes to true (controlled-like behavior for initial state updates)
+    useEffect(() => {
+        if (initiallyExpanded) {
+            setExpanded(true);
+        }
+    }, [initiallyExpanded]);
 
     const toggle = () => {
         if (collapsible) setExpanded(!expanded);

@@ -1,6 +1,9 @@
-import { Textarea, Field } from "@fluentui/react-components";
+import { Textarea, Field, InteractionTag, InteractionTagPrimary, InteractionTagSecondary } from "@fluentui/react-components";
+import { bundleIcon, CheckmarkCircle20Filled, CheckmarkCircle20Regular } from "@fluentui/react-icons";
 import { useStyles } from "./IdChecklist.styles";
 import { type IdChecklistProps } from "./IdChecklist.types";
+
+const SelectionIcon = bundleIcon(CheckmarkCircle20Filled, CheckmarkCircle20Regular);
 
 export function IdChecklist({ items, onChange }: IdChecklistProps) {
     const classes = useStyles();
@@ -11,19 +14,33 @@ export function IdChecklist({ items, onChange }: IdChecklistProps) {
 
     return (
         <div className={classes.container}>
-            {/* Chip pool */}
-            <div className={classes.tagPool}>
+            {/* Tag pool */}
+            <div className={classes.tagPool} role="list">
                 {items.map(item => {
-                    const on = item.checked;
+                    const isSelected = item.checked;
                     return (
-                        <button
+                        <InteractionTag
                             key={item.key}
-                            onClick={() => update(item.key, !on, on ? "" : item.value)}
-                            className={`${classes.tagButton} ${on ? classes.tagButtonOn : classes.tagButtonOff}`}
+                            selected={isSelected}
+                            onClick={() => update(item.key, !isSelected, isSelected ? "" : item.value)}
+                            appearance={isSelected ? "brand" : "outline"}
+                            shape="rounded"
+                            size="medium"
                         >
-                            <span className={classes.tagIcon}>{on ? "✕" : "+"}</span>
-                            {item.label}
-                        </button>
+                            <InteractionTagPrimary
+                                icon={<SelectionIcon />}
+                                hasSecondaryAction
+                            >
+                                {item.label}
+                            </InteractionTagPrimary>
+                            <InteractionTagSecondary
+                                aria-label="remove"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    update(item.key, false, "");
+                                }}
+                            />
+                        </InteractionTag>
                     );
                 })}
             </div>
