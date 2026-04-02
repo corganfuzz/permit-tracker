@@ -1,9 +1,9 @@
 import { useState, useRef, type ReactNode } from "react";
-import { 
+import {
     Dropdown,
     Option,
-    InteractionTag, 
-    InteractionTagPrimary, 
+    InteractionTag,
+    InteractionTagPrimary,
     InteractionTagSecondary,
     Overflow,
     OverflowItem,
@@ -14,13 +14,17 @@ import {
     MenuList,
     MenuItem,
     Button,
-    useIsOverflowItemVisible
+    useIsOverflowItemVisible,
+    InfoLabel,
+    useId,
+    ProgressBar
 } from "@fluentui/react-components";
-import { 
-    DocumentRegular, 
-    ArrowUploadRegular, 
+import {
+    DocumentRegular,
+    ArrowUploadRegular,
     CheckmarkCircle20Filled,
-    MoreHorizontalRegular
+    MoreHorizontalRegular,
+    Info20Regular
 } from "@fluentui/react-icons";
 import { useStyles } from "./UploadChecklist.styles";
 import { type UploadChecklistProps, type UploadedFile } from "./UploadChecklist.types";
@@ -34,12 +38,12 @@ function formatSize(bytes: number) {
 /**
  * Overflow Menu for Requirements that don't fit
  */
-const OverflowMenu = ({ 
-    categoryOptions, 
-    completedCategories 
-}: { 
-    categoryOptions: string[], 
-    completedCategories: Set<string> 
+const OverflowMenu = ({
+    categoryOptions,
+    completedCategories
+}: {
+    categoryOptions: string[],
+    completedCategories: Set<string>
 }) => {
     const { ref, isOverflowing } = useOverflowMenu<HTMLButtonElement>();
 
@@ -48,20 +52,20 @@ const OverflowMenu = ({
     return (
         <Menu hasIcons>
             <MenuTrigger disableButtonEnhancement>
-                <Button 
-                    ref={ref} 
-                    icon={<MoreHorizontalRegular />} 
-                    appearance="subtle" 
+                <Button
+                    ref={ref}
+                    icon={<MoreHorizontalRegular />}
+                    appearance="subtle"
                     aria-label="More required documents"
                 />
             </MenuTrigger>
             <MenuPopover>
                 <MenuList>
                     {categoryOptions.map((opt) => (
-                        <OverflowMenuItem 
-                            key={opt} 
-                            id={opt} 
-                            isDone={completedCategories.has(opt)} 
+                        <OverflowMenuItem
+                            key={opt}
+                            id={opt}
+                            isDone={completedCategories.has(opt)}
                         >
                             {opt}
                         </OverflowMenuItem>
@@ -72,14 +76,14 @@ const OverflowMenu = ({
     );
 };
 
-const OverflowMenuItem = ({ 
-    id, 
-    children, 
-    isDone 
-}: { 
-    id: string, 
-    children: ReactNode, 
-    isDone: boolean 
+const OverflowMenuItem = ({
+    id,
+    children,
+    isDone
+}: {
+    id: string,
+    children: ReactNode,
+    isDone: boolean
 }) => {
     const isVisible = useIsOverflowItemVisible(id);
     const classes = useStyles();
@@ -87,11 +91,11 @@ const OverflowMenuItem = ({
     if (isVisible) return null;
 
     return (
-        <MenuItem 
+        <MenuItem
             icon={isDone ? (
                 <CheckmarkCircle20Filled className={classes.requirementSuccess} />
             ) : (
-                <DocumentRegular className={classes.requirementPending} />
+                <Info20Regular className={classes.requirementPending} />
             )}
             className={isDone ? classes.requirementLabelDone : classes.requirementLabelPending}
         >
@@ -102,6 +106,7 @@ const OverflowMenuItem = ({
 
 export function UploadChecklist({ categoryOptions }: UploadChecklistProps) {
     const classes = useStyles();
+    const dropdownBaseId = useId("category-dropdown");
     const [files, setFiles] = useState<UploadedFile[]>([]);
     const [dragging, setDragging] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -155,24 +160,35 @@ export function UploadChecklist({ categoryOptions }: UploadChecklistProps) {
                             const isDone = completedCategories.has(opt);
                             return (
                                 <OverflowItem key={opt} id={opt}>
-                                    <div 
+                                    <div
                                         className={`${classes.requirementItem} ${isDone ? classes.requirementItemDone : classes.requirementItemPending}`}
                                     >
                                         {isDone ? (
-                                            <CheckmarkCircle20Filled className={classes.requirementSuccess} />
+                                            <>
+                                                <CheckmarkCircle20Filled className={classes.requirementSuccess} />
+                                                <span className={`${classes.requirementLabel} ${classes.requirementLabelDone}`}>
+                                                    {opt}
+                                                </span>
+                                            </>
                                         ) : (
-                                            <DocumentRegular className={classes.requirementPending} />
+                                            <InfoLabel
+                                                className={classes.infoLabel}
+                                                info={
+                                                    <div className={classes.popoverContent}>
+                                                        This document is required to verify your application details and ensure compliance with local regulations. Please provide a clear, color scan if possible.
+                                                    </div>
+                                                }
+                                            >
+                                                {opt}
+                                            </InfoLabel>
                                         )}
-                                        <span className={`${classes.requirementLabel} ${isDone ? classes.requirementLabelDone : classes.requirementLabelPending}`}>
-                                            {opt}
-                                        </span>
                                     </div>
                                 </OverflowItem>
                             );
                         })}
-                        <OverflowMenu 
-                            categoryOptions={categoryOptions} 
-                            completedCategories={completedCategories} 
+                        <OverflowMenu
+                            categoryOptions={categoryOptions}
+                            completedCategories={completedCategories}
                         />
                     </div>
                 </Overflow>
@@ -227,12 +243,7 @@ export function UploadChecklist({ categoryOptions }: UploadChecklistProps) {
                                         <span className={classes.fileName}>{file.name}</span>
                                         {/* Progress bar if not done */}
                                         {!file.done && (
-                                            <div className={classes.progressTrack}>
-                                                <div 
-                                                    className={classes.progressBar} 
-                                                    style={{ width: `${file.progress}%` }} 
-                                                />
-                                            </div>
+                                            <ProgressBar value={file.progress / 100} />
                                         )}
                                     </div>
                                 </InteractionTagPrimary>
@@ -244,8 +255,13 @@ export function UploadChecklist({ categoryOptions }: UploadChecklistProps) {
 
                             {/* Category Dropdown (Official Fluent UI Component) */}
                             <div className={classes.categoryWrap}>
+                                {/* <label htmlFor={`${dropdownBaseId}-${file.id}`} className={classes.dropdownLabel}>
+                                    Document Type
+                                </label> */}
                                 <Dropdown
-                                    size="small"
+                                    id={`${dropdownBaseId}-${file.id}`}
+                                    size="medium"
+                                    placeholder="Select document category"
                                     value={file.category}
                                     selectedOptions={[file.category]}
                                     onOptionSelect={(_, data) => data.optionValue && updateCategory(file.id, data.optionValue)}

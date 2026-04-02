@@ -73,11 +73,29 @@ export const useStyles = makeStyles({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: "12px",
-        padding: "4px 8px",
-        borderRadius: "6px",
+        gap: "16px",
+        padding: "16px 20px",
+        borderRadius: "4px",
+        backgroundColor: "#ffffff",
+        borderTopWidth: "1px",
+        borderRightWidth: "1px",
+        borderBottomWidth: "1px",
+        borderLeftWidth: "1px",
+        borderTopStyle: "solid",
+        borderRightStyle: "solid",
+        borderBottomStyle: "solid",
+        borderLeftStyle: "solid",
+        borderTopColor: appColors.grayMed,
+        borderRightColor: appColors.grayMed,
+        borderBottomColor: appColors.grayMed,
+        borderLeftColor: appColors.grayMed,
+        transition: "border-color .2s ease, box-shadow .2s ease",
         ":hover": {
-            backgroundColor: appColors.grayLight,
+            boxShadow: "0 2px 4px rgba(0,0,0,0.04)",
+            borderTopColor: appColors.gray,
+            borderRightColor: appColors.gray,
+            borderBottomColor: appColors.gray,
+            borderLeftColor: appColors.gray,
         },
     },
     tagWrapper: {
@@ -100,20 +118,20 @@ export const useStyles = makeStyles({
         whiteSpace: "nowrap",
         fontSize: "14px", // Increased for better readability
     },
-    progressTrack: {
-        height: "3px",
-        backgroundColor: "rgba(255,255,255,0.3)",
-        borderRadius: "2px",
-        overflow: "hidden",
-    },
-    progressBar: {
-        height: "100%",
-        backgroundColor: "#fff",
-        transition: "width .3s ease",
-    },
+
     categoryWrap: {
+        // Stack the label above the field with a gap
+        display: "grid",
+        gridTemplateRows: "repeat(1fr)",
+        justifyItems: "start",
+        gap: "2px",
         flexShrink: 0,
-        width: "180px",
+        width: "260px",
+    },
+    dropdownLabel: {
+        ...typographyStyles.body1,
+        fontSize: "13px",
+        color: appColors.text,
     },
     categorySelect: {
         width: "100%",
@@ -144,6 +162,8 @@ export const useStyles = makeStyles({
         padding: "6px 14px",
         borderRadius: "20px",
         whiteSpace: "nowrap",
+        maxWidth: "220px",
+        overflow: "hidden",
         transition: "all .2s ease",
         borderTopWidth: "1px",
         borderRightWidth: "1px",
@@ -155,11 +175,15 @@ export const useStyles = makeStyles({
         borderLeftStyle: "solid",
     },
     requirementItemPending: {
-        backgroundColor: tokens.colorBrandBackground2,
-        borderTopColor: tokens.colorBrandStroke2,
-        borderRightColor: tokens.colorBrandStroke2,
-        borderBottomColor: tokens.colorBrandStroke2,
-        borderLeftColor: tokens.colorBrandStroke2,
+        backgroundColor: appColors.grayLight,
+        borderTopColor: appColors.grayMed,
+        borderRightColor: appColors.grayMed,
+        borderBottomColor: appColors.grayMed,
+        borderLeftColor: appColors.grayMed,
+        borderTopWidth: "1px",
+        borderRightWidth: "1px",
+        borderBottomWidth: "1px",
+        borderLeftWidth: "1px",
     },
     requirementItemDone: {
         backgroundColor: "#fafffe",
@@ -174,7 +198,7 @@ export const useStyles = makeStyles({
         fontWeight: tokens.fontWeightSemibold,
     },
     requirementLabelPending: {
-        color: tokens.colorBrandForeground2, // Fixed: Using standard v9 brand foreground token
+        color: appColors.text,
     },
     requirementLabelDone: {
         color: appColors.success,
@@ -183,6 +207,48 @@ export const useStyles = makeStyles({
         color: appColors.success,
     },
     requirementPending: {
-        color: tokens.colorBrandForeground2,
+        color: appColors.textMuted,
+    },
+    infoLabel: {
+        // Swap icon to left
+        display: "flex",
+        flexDirection: "row-reverse",
+        justifyContent: "flex-end",
+        alignItems: "center",
+        gap: "4px",
+        maxWidth: "100%",
+        padding: 0,
+        overflow: "hidden",
+        "& .fui-Label": {
+            color: appColors.text,
+            fontSize: "13px",
+            fontWeight: tokens.fontWeightSemibold,
+            padding: 0,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            minWidth: 0,
+        },
+        "& button": {
+            color: appColors.textSubtle,
+            flexShrink: 0,
+            margin: 0,
+            padding: 0,
+            height: "20px",
+            width: "20px",
+            minHeight: "20px",
+            ":hover": {
+                color: appColors.brand,
+            }
+        }
+    },
+    popoverContent: {
+        maxWidth: "280px",
+        padding: "12px",
+        fontSize: "13px",
+        lineHeight: "1.5",
+        whiteSpace: "normal",
+        wordWrap: "break-word",
+        color: appColors.text,
     },
 });
